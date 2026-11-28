@@ -55,7 +55,6 @@ markupsafe==3.0.4
 matplotlib==3.10.9
     # via
     #   seaborn
-    #   signalplot
     #   the-purpose-of-data-visualization-in-business-anal
 narwhals==2.29.0
     # via
@@ -114,8 +113,6 @@ python-dateutil==2.9.0.post0
     #   pandas
 python-multipart==0.0.34
     # via streamlit
-pyyaml==6.0.3
-    # via the-purpose-of-data-visualization-in-business-anal
 real-simple-stats==0.1.1
     # via the-purpose-of-data-visualization-in-business-anal
 referencing==0.37.0
@@ -131,8 +128,6 @@ rpds-py==2026.9.1
 scipy==1.17.1
     # via real-simple-stats
 seaborn==0.13.2
-    # via the-purpose-of-data-visualization-in-business-anal
-signalplot==0.1.3
     # via the-purpose-of-data-visualization-in-business-anal
 six==1.17.0
     # via python-dateutil

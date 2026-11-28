@@ -14,39 +14,24 @@ Data visualization is a form of reasoning. It is how we surface patterns and gap
 
 A good visual clarifies something essential. A bad viz distorts or conceals. Every visual carries assumptions. The decision to use a bar chart over a line chart, the scale of the y-axis, the ordering of categories, the use of red to mark one data point instead of another --- these are all choices that shape how someone interprets your message.
 
-## Project Structure
+## Files
 
-```
-.
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Visualization functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files
-└── images/            # Generated plots and figures
+- `data_visualization.py`: the article's examples (seaborn line chart, Plotly, Altair, Streamlit dashboard) on synthetic monthly sales data.
+- `2025-05-15 data visualization with real simple stats.ipynb` and its `.py` export: descriptive statistics and distribution plots with `real-simple-stats`.
+- `article.mplstyle`: the shared matplotlib style the scripts load.
+
+## How to run
+
+```bash
+uv sync
+uv run python data_visualization.py
 ```
 
-## Configuration
-
-Edit `config.yaml` to customize:
-- Data generation parameters (months, regions)
-- Visualization options (seaborn, weekly trends, store comparisons)
-- Output settings
-
-## Visualization Types
-
-- Seaborn Line Plots: Time series with multiple categories
-- Weekly Trends: Aggregated sales trends
-- Store Comparisons: Side-by-side store performance
+The Streamlit section runs as a dashboard with `uv run streamlit run data_visualization.py`.
 
 ## Caveats
 
 - By default, generates synthetic sales data.
-- Interactive visualizations (Plotly, Altair, Streamlit) are optional and can be enabled in config.
 
 ## Disclaimer
 

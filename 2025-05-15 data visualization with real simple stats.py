@@ -2,6 +2,8 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -22,10 +24,11 @@ from real_simple_stats.descriptive_statistics import (
 )
 from real_simple_stats.normal_distributions import normal_cdf, normal_pdf
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
 
 def plot_box(data, showfliers=False):
     """Plot a horizontal boxplot without outliers."""
-    set_minimalist_style()
     fig, ax = plt.subplots()
     ax.boxplot(
         data,
@@ -46,7 +49,6 @@ def plot_norm_hist(
     data, mean, std, bins=30, show_pdf=True, show_lines=True, title=True
 ):
     """Plot a histogram of data with optional normal curve and markers."""
-    set_minimalist_style()
     _, bins_edges, _ = plt.hist(
         data, bins=bins, density=True, alpha=0.5, edgecolor="black"
     )
@@ -61,28 +63,6 @@ def plot_norm_hist(
         plt.title(f"Normal Distribution (μ = {mean:.2f}, σ = {std:.2f})")
     plt.savefig("norm_hist.png", bbox_inches="tight", dpi=300)
     plt.show()
-
-
-def set_minimalist_style():
-    """Apply a Tufte-inspired minimalist style to Matplotlib."""
-    plt.rcParams.update(
-        {
-            "font.family": "serif",
-            "axes.spines.right": False,
-            "axes.spines.top": False,
-            "axes.edgecolor": "black",
-            "axes.linewidth": 0.8,
-            "xtick.direction": "out",
-            "ytick.direction": "out",
-            "xtick.major.size": 4,
-            "ytick.major.size": 4,
-            "axes.labelsize": 12,
-            "axes.titlesize": 13,
-            "legend.frameon": False,
-            "axes.grid": False,
-            "grid.color": "white",
-        }
-    )
 
 
 def notebook_step_002() -> None:
