@@ -48,7 +48,7 @@ def prepare_fig(df) -> None:
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    months = pd.date_range("2022-01-01", periods=12, freq="M")
+    months = pd.date_range("2022-01-01", periods=12, freq="ME")
     regions = ["North", "South", "West"]
     data = {
         "Month": np.tile(months, len(regions)),

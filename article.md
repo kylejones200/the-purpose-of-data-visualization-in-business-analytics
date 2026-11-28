@@ -109,7 +109,7 @@ import pandas as pd
 import numpy as np
 
 np.random.seed(42)
-months = pd.date_range("2022-01-01", periods=12, freq="M")
+months = pd.date_range("2022-01-01", periods=12, freq="ME")
 regions = ["North", "South", "West"]
 data = {
     "Month": np.tile(months, len(regions)),
