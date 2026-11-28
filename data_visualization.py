@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 import altair as alt
 import matplotlib.pyplot as plt
@@ -7,6 +8,8 @@ import pandas as pd
 import plotly.express as px
 import seaborn as sns
 import streamlit as st
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def prepare_fig(df) -> None:
@@ -56,7 +59,6 @@ def main() -> None:
         "Sales": np.random.randint(90, 150, size=len(months) * len(regions)),
     }
     df = pd.DataFrame(data)
-    sns.set_style("white")
     plt.figure(figsize=(10, 6))
     sns.lineplot(data=df, x="Month", y="Sales", hue="Region", marker="o")
     plt.title("Monthly Sales by Region", fontsize=14, weight="bold")
